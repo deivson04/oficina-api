@@ -1,0 +1,50 @@
+
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: oficina_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - oficina-network
+
+  webserver:
+    image: nginx:alpine
+    container_name: oficina_webserver
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - oficina-network
+
+  db:
+    image: mysql:5.7
+    container_name: oficina_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: oficina_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: oficina_user
+      MYSQL_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - oficina-network
+
+volumes:
+  dbdata:
+    driver: local
+
+networks:
+  oficina-network:
+    driver: bridge
