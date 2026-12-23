@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Docker local setup (para não afetar a execução no Termux)
+docker-compose.yml
+Dockerfile
+.docker/
