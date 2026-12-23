@@ -17,7 +17,7 @@ class AuthenticatedSessionController extends Controller
 
         if (! Auth::attempt($request->only('email', 'password'))) {
             return response()->json([
-                'message' => 'Credenciais inválidas.'
+                'message' => 'Email ou senha incorretos.'
             ], 401);
         }
 
